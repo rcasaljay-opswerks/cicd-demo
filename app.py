@@ -2,7 +2,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 def greet(name):
-    return f"Hello, {name}! ***changed"
+    return f"Hello, {name}!"
 
 
 class Handler(BaseHTTPRequestHandler):
