@@ -1,5 +1,10 @@
-FROM python:3.12-slim        
-WORKDIR /app                 
-COPY app.py .                
-EXPOSE 8000                  
+FROM python:3.12-slim AS test
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir pytest && pytest -q
+
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py .
+EXPOSE 8000
 CMD ["python", "app.py"]
