@@ -64,6 +64,22 @@ pipeline {
                     '''
                 }
             }
+            withCredentials([string(credentialsId: 'notif-webhook', variable: 'WEBHOOK_URL')]) {
+                sh '''
+                    curl -s -X POST -H 'Content-Type: application/json' \
+                    -d "{\\"text\\": \\"FAILED: ${JOB_NAME} #${BUILD_NUMBER} - ${BUILD_URL}\\"}" \
+                    "$WEBHOOK_URL" || true
+                '''
+            }
+        }
+        fixed {
+            withCredentials([string(credentialsId: 'notif-webhook', variable: 'WEBHOOK_URL')]) {
+            sh '''
+                curl -s -X POST -H 'Content-Type: application/json' \
+                -d "{\\"text\\": \\"RECOVERED: ${JOB_NAME} #${BUILD_NUMBER}\\"}" \
+                "$WEBHOOK_URL" || true
+            '''
+            }
         }
         cleanup {
             sh 'docker image rm -f myapp-test:${BUILD_NUMBER} || true'
