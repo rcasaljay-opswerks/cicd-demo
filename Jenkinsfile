@@ -58,7 +58,7 @@ pipeline {
                         echo "Container notif is already running"
                     else
                         docker rm -f notif > /dev/null 2>&1 || true
-                        docker run -d --name notif --network cicd-lab -p 8090:8080 notif
+                        docker run -d --name notif --network cicd-lab -p 8090:8091 notif
                     fi
                 '''
                 sh 'docker run -d --name myapp --network cicd-lab -p 8081:8000 myapp:${BUILD_NUMBER}'
