@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir pytest && pytest -q
 FROM python:3.12-slim AS notif
 WORKDIR /notification
 COPY notification/notification.py .
-ENV PORT=8090
+ENV PORT=8091
 EXPOSE 8090
 ENTRYPOINT ["python", "notification.py"]
 CMD ["serve"]
