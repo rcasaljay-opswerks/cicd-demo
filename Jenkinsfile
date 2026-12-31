@@ -68,6 +68,7 @@ pipeline {
             when { branch 'main' }
             steps {
                 timeout(time: 2, unit: 'MINUTES') {
+                    echo "Checking application health (timeout: 2 minutes)..."
                     sh 'curl -fs --retry 15 --retry-delay 2 --retry-connrefused http://myapp:8000/health'
                 }
             }
