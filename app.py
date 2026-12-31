@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 TEST = "Testing CI/CD pipeline with Jenkins and Docker"
 
 def greet(name):
-    return f"Hello, {name}!"
+    return f"Hello, {name}! ***fail-test***"
 
 
 class Handler(BaseHTTPRequestHandler):
