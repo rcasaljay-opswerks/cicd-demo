@@ -7,7 +7,7 @@ FROM python:3.12-slim AS notif
 WORKDIR /notification
 COPY notification/notification.py .
 ENV PORT=8091
-EXPOSE 8090
+EXPOSE 8091
 ENTRYPOINT ["python", "notification.py"]
 CMD ["serve"]
 

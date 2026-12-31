@@ -12,7 +12,7 @@ docker build -t myapp .                # app image
 docker run -d --name myapp -p 8081:8000 myapp          # http://127.0.0.1:8081/
 
 docker build --target notif -t notif . # notifier image
-docker run -d --name notif -p 8090:8080 notif          # POST JSON {"text": "..."} to port 8090
+docker run -d --name notif -p 8090:8091 notif          # POST JSON {"text": "..."} to port 8090
 ```
 
 ## Pipeline stages
